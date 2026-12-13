@@ -1,0 +1,19 @@
+# Editor & OS files
+.editorconfig
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime user profile & session storage
+data_pengguna.json
+
+# Local archive of unused recordings, raw PictoBlox backups & old files (kept local only)
+_archive/

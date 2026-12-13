@@ -1,0 +1,97 @@
+<!-- =========================================================================
+     FILE: pages/halaman_latihan_ai.html
+     TAMPILAN KHUSUS HALAMAN LATIHAN KAMERA 4 AI
+     Digabungkan ke dalam #tab-workout di index.html oleh js/app_utama.js
+     ========================================================================= -->
+
+<!-- 1. Tombol Pilihan Mode Olahraga (Squat, Jumping Jack, Push-Up) -->
+<div class="exercise-selector">
+  <button class="ex-chip active" data-exercise="SQUAT">💚 Squat</button>
+  <button class="ex-chip" data-exercise="JUMPING_JACK">⚡ Jumping Jack</button>
+  <button class="ex-chip" data-exercise="PUSH_UP">💪 Push-Up</button>
+</div>
+
+<!-- 2. Layar Kamera Live + Garis Skeleton + Indikator 4 AI (HUD) -->
+<div class="camera-stage">
+  <video id="ai-video" class="mirrored" playsinline muted autoplay></video>
+  <canvas id="ai-canvas" class="mirrored"></canvas>
+
+  <!-- Indikator Atas: Hasil AI #2 Postur ML & Tombol Balik Kamera / Suara -->
+  <div class="cam-hud-top">
+    <div id="hud-posture-pill" class="hud-pill hud-ok">
+      <span id="hud-posture-dot" class="hud-dot"></span>
+      <span id="hud-posture-text">ML Postur: Siap</span>
+    </div>
+    <div class="cam-ctrl-btns">
+      <button id="btn-flip-cam" class="cam-icon-btn" title="Ganti Kamera Depan/Belakang" aria-label="Ganti Kamera">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0-4.4-3.6-8-8-8-3.4 0-6.3 2.1-7.5 5.1"/><path d="M4 3v5h5"/><path d="M4 14c0 4.4 3.6 8 8 8 3.4 0 6.3-2.1 7.5-5.1"/><path d="M20 21v-5h-5"/></svg>
+      </button>
+      <button id="btn-toggle-tts" class="cam-icon-btn" title="Suara Pelatih AI" aria-label="Suara Pelatih">
+        <span id="tts-icon-label">🔊</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Angka Repetisi Besar di Pojok Kamera -->
+  <div class="cam-rep-floating">
+    <span id="cam-current-reps" class="cam-rep-num">0</span>
+    <span id="cam-current-ex-label" class="cam-rep-unit">SQUAT</span>
+  </div>
+
+  <!-- Indikator Bawah: Hasil AI #1 Sudut Sendi & AI #4 Stamina Wajah -->
+  <div class="cam-hud-bottom">
+    <div id="hud-angle-pill" class="hud-pill hud-dark">
+      <span id="hud-angle-text">Sudut: --°</span>
+    </div>
+    <div id="hud-face-pill" class="hud-pill hud-dark">
+      <span id="hud-face-text">😊 Wajah: Segar</span>
+    </div>
+  </div>
+
+  <!-- Overlay Saat Kamera Belum Menyala -->
+  <div id="cam-overlay" class="cam-overlay">
+    <div class="cam-overlay-box">
+      <div id="cam-spinner" class="spinner hidden"></div>
+      <span id="cam-overlay-icon" class="cam-big-icon">📷</span>
+      <h4 id="cam-overlay-title">Kamera AI Siap</h4>
+      <p id="cam-overlay-desc">Menjalankan 4 AI langsung di perangkatmu: Deteksi Sendi, Klasifikasi Postur ML, Kontrol Suara, & Ekspresi Wajah.</p>
+      <button id="btn-start-cam" class="btn btn-primary">
+        <span>Nyalakan Kamera AI</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Banner Status Mikrofon Saat AI #3 Perintah Suara Aktif -->
+<div id="voice-banner" class="voice-banner hidden">
+  <span class="mic-pulse">🎙️</span>
+  <span id="voice-banner-text">Mendengarkan... Ucapkan "Squat", "Jumping Jack", "Push Up", atau "Selesai"</span>
+</div>
+
+<!-- 4. Ringkasan Hitungan Repetisi Sesi Ini -->
+<div class="card session-strip">
+  <div class="sess-col">
+    <span class="sess-lbl">Squat</span>
+    <strong id="sess-squat">0</strong>
+  </div>
+  <div class="sess-sep"></div>
+  <div class="sess-col">
+    <span class="sess-lbl">Jumping Jack</span>
+    <strong id="sess-jj">0</strong>
+  </div>
+  <div class="sess-sep"></div>
+  <div class="sess-col">
+    <span class="sess-lbl">Push-Up</span>
+    <strong id="sess-pushup">0</strong>
+  </div>
+</div>
+
+<!-- 5. Tombol Aksi Perintah Suara & Simpan Sesi -->
+<div class="workout-actions">
+  <button id="btn-voice-cmd" class="btn btn-secondary">
+    <span>🎙️ Perintah Suara</span>
+  </button>
+  <button id="btn-finish-workout" class="btn btn-primary">
+    <span>✅ Selesai & Simpan</span>
+  </button>
+</div>

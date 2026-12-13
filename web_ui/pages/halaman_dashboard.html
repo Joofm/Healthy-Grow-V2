@@ -1,0 +1,183 @@
+<!-- =========================================================================
+     FILE: pages/halaman_dashboard.html
+     TAMPILAN KHUSUS HALAMAN DASHBOARD (PERINGKAT, 3 ATRIBUT, & TARGET HARIAN)
+     Digabungkan ke dalam #tab-dashboard di index.html oleh js/app_utama.js
+     ========================================================================= -->
+
+<!-- 1. Kartu Peringkat Kebugaran & Total Poin -->
+<div class="rank-hero-card">
+  <div class="rank-top-row">
+    <div class="rank-main-info">
+      <span class="rank-caption">PERINGKAT KEBUGARAN</span>
+      <div class="rank-badge-row">
+        <span id="rank-emoji" class="rank-emoji-box">🌱</span>
+        <h3 id="label-rank" class="rank-name">BEGINNER</h3>
+      </div>
+      <p id="rank-desc" class="rank-desc">Langkah awal menuju kebiasaan sehat</p>
+    </div>
+    <div class="score-bubble">
+      <span id="label-poin" class="score-num">0</span>
+      <span class="score-unit">POIN</span>
+    </div>
+  </div>
+
+  <div class="rank-progress-wrap">
+    <div class="rank-progress-labels">
+      <span>Progres Peringkat</span>
+      <span id="rank-next-info">0 / 50 Poin ke Active</span>
+    </div>
+    <div class="progress-track light-track">
+      <div id="rank-progress-bar" class="progress-fill white-fill" style="width: 0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Kartu 3 Atribut Tubuh (Vitality, Agility, Strength) -->
+<div class="section-header">
+  <h4>Atribut Tubuh</h4>
+</div>
+<div class="card stats-group-card">
+  <div class="stat-row">
+    <div class="stat-icon vitality-bg">💚</div>
+    <div class="stat-info">
+      <div class="stat-head">
+        <div>
+          <span class="stat-title">Vitality</span>
+          <span class="stat-sub">Squat</span>
+        </div>
+        <strong id="label-squat" class="stat-val-pill">0 Rep</strong>
+      </div>
+      <div class="progress-track">
+        <div id="bar-squat" class="progress-fill emerald-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-divider"></div>
+
+  <div class="stat-row">
+    <div class="stat-icon agility-bg">⚡</div>
+    <div class="stat-info">
+      <div class="stat-head">
+        <div>
+          <span class="stat-title">Agility</span>
+          <span class="stat-sub">Jumping Jack</span>
+        </div>
+        <strong id="label-jj" class="stat-val-pill">0 Rep</strong>
+      </div>
+      <div class="progress-track">
+        <div id="bar-jj" class="progress-fill leaf-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-divider"></div>
+
+  <div class="stat-row">
+    <div class="stat-icon strength-bg">💪</div>
+    <div class="stat-info">
+      <div class="stat-head">
+        <div>
+          <span class="stat-title">Strength</span>
+          <span class="stat-sub">Push-Up</span>
+        </div>
+        <strong id="label-pushup" class="stat-val-pill">0 Rep</strong>
+      </div>
+      <div class="progress-track">
+        <div id="bar-pushup" class="progress-fill forest-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Bagian Target Harian (5 Repetisi per Gerakan) -->
+<div class="section-header">
+  <h4>Target Harian</h4>
+</div>
+
+<div class="card target-summary-card">
+  <div class="target-summary-top">
+    <div>
+      <span class="pill-tag">Target Harian</span>
+      <h3 id="target-headline">0 dari 3 Target Selesai</h3>
+      <p id="label-info-target">Capai minimal 5 repetisi di setiap gerakan hari ini!</p>
+    </div>
+    <div id="target-medal" class="target-medal">🎯</div>
+  </div>
+  <div class="progress-track">
+    <div id="bar-target-overall" class="progress-fill leaf-fill" style="width: 0%"></div>
+  </div>
+</div>
+
+<div class="target-list">
+  <div id="card-target-squat" class="card target-item">
+    <div class="target-item-top">
+      <div class="target-left">
+        <span id="icon-target-squat" class="target-status-icon">⏳</span>
+        <div>
+          <h5>Squat (Vitality)</h5>
+          <p>Target harian: 5 repetisi</p>
+        </div>
+      </div>
+      <span id="label-target-squat" class="target-count-pill">0 / 5 Rep</span>
+    </div>
+    <div class="progress-track">
+      <div id="bar-target-squat" class="progress-fill emerald-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div id="card-target-jj" class="card target-item">
+    <div class="target-item-top">
+      <div class="target-left">
+        <span id="icon-target-jj" class="target-status-icon">⏳</span>
+        <div>
+          <h5>Jumping Jack (Agility)</h5>
+          <p>Target harian: 5 repetisi</p>
+        </div>
+      </div>
+      <span id="label-target-jj" class="target-count-pill">0 / 5 Rep</span>
+    </div>
+    <div class="progress-track">
+      <div id="bar-target-jj" class="progress-fill leaf-fill" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div id="card-target-pushup" class="card target-item">
+    <div class="target-item-top">
+      <div class="target-left">
+        <span id="icon-target-pushup" class="target-status-icon">⏳</span>
+        <div>
+          <h5>Push-Up (Strength)</h5>
+          <p>Target harian: 5 repetisi</p>
+        </div>
+      </div>
+      <span id="label-target-pushup" class="target-count-pill">0 / 5 Rep</span>
+    </div>
+    <div class="progress-track">
+      <div id="bar-target-pushup" class="progress-fill forest-fill" style="width: 0%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Tangga 4 Peringkat Healthy Growth (Beginner -> Active -> Fit -> Athlete) -->
+<div class="card rank-ladder-card">
+  <h4>Tangga Peringkat Healthy Growth</h4>
+  <div class="ladder-list">
+    <div class="ladder-step" data-tier="BEGINNER">
+      <span>🌱 <strong>Beginner</strong></span>
+      <span class="ladder-pts">0 – 49 Poin</span>
+    </div>
+    <div class="ladder-step" data-tier="ACTIVE">
+      <span>🌿 <strong>Active</strong></span>
+      <span class="ladder-pts">50 – 149 Poin</span>
+    </div>
+    <div class="ladder-step" data-tier="FIT">
+      <span>🌟 <strong>Fit</strong></span>
+      <span class="ladder-pts">150 – 299 Poin</span>
+    </div>
+    <div class="ladder-step" data-tier="ATHLETE">
+      <span>🏆 <strong>Athlete (Puncak)</strong></span>
+      <span class="ladder-pts">300+ Poin</span>
+    </div>
+  </div>
+</div>
