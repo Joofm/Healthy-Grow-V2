@@ -1,126 +1,121 @@
 # HEALTHY GROWTH
 
-Healthy Growth, an **AI-Powered Home Gym Companion**, is a locally hosted web application that combines a modular **Python (Flask + NumPy + OpenCV)** backend with a per-page **JavaScript / HTML** mobile interface to coach home workouts through *computer vision* and *voice commands*.
+**Healthy Growth** adalah proyek aplikasi web **AI Home Gym** sederhana yang saya buat untuk membantu olahraga di rumah (*Squat*, *Jumping Jack*, dan *Push-Up*) supaya lebih terarah, aman, dan nggak cepat bosan.
 
-It is an **AI-driven workout assistant** that lets users perform *Squats*, *Jumping Jacks*, and *Push-Ups* safely at home while tracking posture accuracy, joint angles, repetitions, and facial expressions in real time—directly from a laptop webcam or a smartphone browser over local Wi-Fi.
+Aplikasi ini menggabungkan tampilan web mobile (**HTML, CSS, JavaScript**) dengan **Backend Python (Flask)** yang langsung memanfaatkan kamera dan mikrofon bawaan laptop atau HP. Jadi, tanpa perlu beli sensor tambahan, kamera sudah bisa otomatis menghitung gerakan, mengecek postur tubuh kita benar atau salah, mendengarkan perintah suara, sampai membaca ekspresi wajah.
 
-The program also gamifies daily exercise consistency through three body attributes (*Vitality*, *Agility*, *Strength*) and a four-tier progression ladder (*Beginner*, *Active*, *Fit*, and *Athlete*).
+Biar olahraganya makin semangat kayak main *game*, setiap repetisi yang benar bakal menambah poin dan menaikkan peringkat kebugaran dari **Beginner**, **Active**, **Fit**, sampai **Athlete**.
 
 ```text
 ██╗  ██╗███████╗ █████╗ ██╗  ████████╗██╗  ██╗██╗   ██╗     ██████╗ ██████╗  ██████╗ ██╗    ██╗████████╗██╗  ██╗
 ██║  ██║██╔════╝██╔══██╗██║  ╚══██╔══╝██║  ██║╚██╗ ██╔╝    ██╔════╝ ██╔══██╗██╔═══██╗██║    ██║╚══██╔══╝██║  ██║
 ███████║█████╗  ███████║██║     ██║   ███████║ ╚████╔╝     ██║  ███╗██████╔╝██║   ██║██║ █╗ ██║   ██║   ███████║
-██╔══██║██╔══╝  ██╔══██║██║     ██║   ██╔══██║  ╚██╔╝      ██║   ██║██╔══██╗██║   ██║██║███╗██║   ██║   ██╔══██║
+██╔══██║██╔══╝  ██╔══██║██║     ██║   ██║  ██║  ╚██╔╝      ██║   ██║██╔══██╗██║   ██║██║███╗██║   ██║   ██╔══██║
 ██║  ██║███████╗██║  ██║███████╗██║   ██║  ██║   ██║       ╚██████╔╝██║  ██║╚██████╔╝╚███╔███╔╝   ██║   ██║  ██║
 ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝   ╚═╝  ╚═╝   ╚═╝        ╚═════╝ ╚═╝  ╚═╝ ╚═════╝  ╚══╝╚══╝    ╚═╝   ╚═╝  ╚═╝
 ```
 
-## Features
+## Fitur Utama
 
-### Computer Vision & ML Posture Validation
-- Real-time **body skeleton tracking** via MediaPipe Pose combined with trigonometric joint-angle calculation in Python (`math.atan2`).
-- Custom **PictoBlox Machine Learning Pose Classifier** trained on *1,913 real pose samples* (`93.83%` accuracy) to validate proper form.
-	- Automatically locks repetition counting when `PosturSalah` is detected.
-	- Gives immediate visual and spoken posture correction feedback.
+### Hitung Gerakan & Cek Postur Otomatis
+- Bisa menghitung 3 jenis olahraga otomatis lewat kamera: **Squat** (*Vitality*), **Jumping Jack** (*Agility*), dan **Push-Up** (*Strength*).
+- Dilengkapi model *Machine Learning* yang dilatih sendiri di **PictoBlox** untuk mengecek postur tubuh.
+	- Kalau postur tubuh bungkuk atau salah (`PosturSalah`), hitungan repetisi otomatis ditahan biar nggak salah hitung.
+	- Ada suara pelatih otomatis yang mengingatkan *"Perbaiki postur tubuh"*.
 
-### Speech Recognition & Audio Coaching (TTS)
-- Hands-free Indonesian *voice command* control to switch exercises (*"Squat"*, *"Jumping Jack"*, *"Push Up"*), flip cameras (*"Balik Kamera"*), or finish and save workouts (*"Selesai"*).
-- Toggleable Indonesian **Text-to-Speech (TTS)** coaching that announces rep counts, posture warnings, and end-of-session summaries.
+### Kontrol Suara & Suara Pelatih (Hands-Free)
+- Bisa ganti gerakan pakai suara Bahasa Indonesia (*"Squat"*, *"Jumping Jack"*, *"Push Up"*, *"Balik Kamera"*, atau *"Selesai"*) jadi nggak perlu bolak-balik menyentuh layar HP/laptop saat lagi olahraga.
+- Ada fitur suara pelatih (*Text-to-Speech*) yang bisa dinyalakan atau dimatikan kapan saja.
 
-### Facial Expression CNN & Gamification
-- Live 7-class **Facial Expression Recognition** using OpenCV Haar Cascade (`haarcascade_frontalface_default.xml`) and a FER-2013 Deep CNN (`facial_expression_model_weights.h5`), adapted from [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion).
-	- Detects *senang*, *netral*, *kejutan*, *sedih*, *marah*, *takut*, and *menjijikkan*.
-	- Awards a **+10 stamina bonus** when completing sessions in a fresh/positive state.
-- **4-Tier Rank Progression** (`Beginner` → `Active` → `Fit` → `Athlete`) with daily 5-rep targets and session history.
+### Deteksi Ekspresi Wajah & Sistem Peringkat
+- Kamera juga membaca ekspresi wajah (*senang*, *netral*, *kejutan*, *sedih*, *marah*, *takut*, *menjijikkan*) menggunakan model dari [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion) + OpenCV.
+	- Kalau selesai olahraga wajah terdeteksi masih segar/senang, dapat **bonus +10 poin**.
+- Punya target harian (5 repetisi per gerakan), riwayat latihan, dan 4 tingkat peringkat: **Beginner → Active → Fit → Athlete**.
 
-## Design Decisions
-This section covers the technical challenges and design decisions encountered throughout development.
-The contents are purely educational for those who would like to build a similar AI fitness project or are curious about the architectural choices behind the system.
+## Cara Kerja & Alasan Pemilihan Teknologi
+Di bagian ini saya rangkum secara singkat bagaimana 4 AI di proyek ini saling terhubung dan kenapa saya menyusun kodenya seperti sekarang.
 
-The program utilizes 4 types of AI:
+Aplikasi ini memakai **4 modul AI** yang dipisah per file di folder `/python_backend`:
 
-| Type of AI | Model / Library | Role |
+| Modul AI | Cara Kerja / Library | Fungsinya di Aplikasi |
 | --- | --- | --- |
-| Joint Angle Pose Tracking (AI #1) | MediaPipe Pose + Python `math.atan2` | measures knee, elbow, and shoulder angles to count full `DOWN -> UP` reps |
-| Machine Learning Pose Classifier (AI #2) | Custom PictoBlox Keras NN (`34 -> 1024 -> 4`) via `NumPy` | classifies posture (`Netral`, `SquatBenar`, `PushUpBenar`, `PosturSalah`) to block unsafe reps |
-| Voice Command NLP (AI #3) | Web Speech API + Python Keyword Intent Parser | interprets spoken Indonesian/English workout commands hands-free |
-| Facial Expression Recognition (AI #4) | OpenCV Haar Cascade + 7-Class FER-2013 CNN (`h5py` + `NumPy`) | locates the user's face and predicts 7 emotions to evaluate workout stamina |
+| AI #1 — Penghitung Repetisi | MediaPipe Pose + `math` Python | Mengukur sudut tekukan lutut, bahu, dan siku lalu menghitung 1 gerakan penuh (turun lalu naik) |
+| AI #2 — Klasifikasi Postur ML | Model training **PictoBlox** + `NumPy` | Menjadi "wasit postur" (`Netral`, `SquatBenar`, `PushUpBenar`, `PosturSalah`) supaya gerakan yang salah tidak dihitung |
+| AI #3 — Perintah Suara | Web Speech API + pencocokan kata Python | Menerjemahkan ucapan Bahasa Indonesia menjadi perintah ganti mode latihan atau simpan sesi |
+| AI #4 — Ekspresi Wajah | OpenCV Haar Cascade + Model CNN (`h5py` & `NumPy`) | Mendeteksi kotak wajah dan menebak 7 emosi untuk melihat apakah pengguna masih segar atau mulai lelah |
 
-The custom pose classifier in `python_backend/ai2_klasifikasi_postur_ml.py` was originally trained in the **PictoBlox Machine Learning Environment** for 50 epochs across 4 classes (`Netral`: 539, `SquatBenar`: 562, `PushUpBenar`: 399, `PosturSalah`: 413). Rather than depending on heavy runtime ML packages that lack prebuilt wheels on Python 3.14, the exported binary weights (`models/model.weights.bin`) are loaded directly with `NumPy` (`W1: 34x1024`, `b1: 1024`, `W2: 1024x4`). This produces mathematically identical predictions at **93.83% accuracy** in under *2 milliseconds* per frame.
+**Kenapa model PictoBlox dan model Ekspresi Wajah dijalankan pakai NumPy?**
+Awalnya model pose dilatih di **PictoBlox** dengan 1.913 foto sampel (akurasi 93,83%), sedangkan model ekspresi wajah memakai file bobot `.h5` dari proyek [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion) yang aslinya memakai TensorFlow versi lama (1.15). Supaya aplikasinya ringan dan tetap jalan lancar di **Python versi terbaru (Python 3.14)** tanpa error instalasi TensorFlow, kedua bobot model tersebut (`models/model.weights.bin` dan `models/face_expression/facial_expression_model_weights.h5`) langsung dibaca dan dihitung menggunakan **NumPy** dan **h5py**. Hasilnya tetap sama akuratnya dan prosesnya cepat banget (kurang dari 15 milidetik per frame).
 
-Similarly, the 7-class facial expression CNN in `python_backend/ai4_ekspresi_wajah.py` (adapted from [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion)) was originally built for legacy TensorFlow 1.15. By loading its 5 `Conv2D` layers and 3 `Dense` layers from `models/face_expression/facial_expression_model_weights.h5` via `h5py` and running vectorized `sliding_window_view` convolutions in `NumPy`, the exact same pretrained CNN runs cleanly on modern Python 3.14 in roughly *10 milliseconds* per face. A 3-frame `collections.deque` probability smoother is applied so live HUD labels stay stable without flickering.
+**Kenapa kode Backend dan Frontend dipisah per file?**
+Supaya nggak bingung saat membaca ulang kode atau saat presentasi. Di `/python_backend`, setiap AI punya file sendiri (`ai1` sampai `ai4`) dan disatukan oleh `server_utama.py`. Begitu juga di bagian tampilan: halaman **Login**, **Dashboard**, **Latihan AI**, dan **Riwayat** dipisah masing-masing di folder `/web_ui/pages` (HTML) dan `/js_frontend` (JavaScript), lalu digabungkan otomatis oleh `index.html` dan `app_utama.js`.
 
-*By design*, `ai2_klasifikasi_postur_ml.py` acts as a **safety gate** ahead of `ai1_hitung_repetisi.py`. Even if a user bends their knees or elbows past the angle threshold, the repetition state will not transition to `DOWN` whenever the ML model flags `PosturSalah` with `>= 55%` confidence.
+**Kenapa server Python menyalakan link HTTP sekaligus HTTPS?**
+Browser di HP biasanya memblokir akses kamera kalau dibuka lewat alamat IP `http://` biasa. Karena itu, di `server_utama.py` saya tambahkan library `cryptography` supaya server otomatis membuat link `https://` lokal khusus untuk dibuka dari HP yang terhubung di Wi-Fi/Hotspot yang sama.
 
-To make the codebase easy to read and present, both ends of the application are split cleanly by responsibility: the backend separates each AI into its own Python module under `/python_backend`, while the frontend separates each screen (*Login*, *Dashboard*, *Latihan AI*, *Riwayat*) into dedicated HTML files under `/web_ui/pages` and JavaScript controllers under `/js_frontend`.
-
-Because modern mobile browsers block `navigator.mediaDevices.getUserMedia` on plain `http://<LAN-IP>` addresses, `python_backend/server_utama.py` automatically launches **two servers simultaneously**: an HTTP server (`localhost:8080`) for immediate laptop access and a self-signed HTTPS server (`0.0.0.0:8443` via `cryptography`) so smartphones on the same Wi-Fi network can open the live camera seamlessly.
-
-## Setup
-The program requires Python 3.10 or later (tested on Python 3.14).
-
-Setup can either be done manually, or by using the available *setup scripts* in the `/setup` directory:
-- `setup.ps1` for Windows.
-- `setup.sh` for Linux/macOS.
-
-For manual setup, follow the steps below. Make sure to execute these within the **root of the repository**.
-
-Install the packages in `requirements.txt`:
-```shell
-python -m pip install -r requirements.txt
+## Struktur Folder
+```text
+.
+├── run_app.py                  # File utama untuk menyalakan aplikasi
+├── Buka_Healthy_Growth_App.bat # Klik 2x untuk langsung jalan di Windows
+├── requirements.txt            # Daftar library Python yang dipakai
+├── python_backend/             # Server Flask & 4 file modul AI Python
+├── js_frontend/                # Logika JavaScript terpisah per halaman
+├── web_ui/                     # Tampilan HTML (folder pages/) & CSS
+├── models/                     # File model ML PictoBlox & CNN Ekspresi Wajah
+├── setup/                      # Skrip instalasi otomatis (Windows & Linux/Mac)
+├── test/                       # Kumpulan tes otomatis untuk cek semua modul AI
+└── assets/                     # Gambar diagram, tampilan UI, & grafik evaluasi
 ```
 
-Verify that both pretrained model directories exist inside `/models`:
-- `models/model.weights.bin` & `models/model.json` (PictoBlox Pose Classifier)
-- `models/face_expression/facial_expression_model_weights.h5` & `haarcascade_frontalface_default.xml` (OpenCV + FER-2013 Face Expression CNN)
+## Cara Instalasi (Setup)
+Pastikan di laptop sudah terinstal **Python 3.10 ke atas**.
 
-Run the automated test suite to confirm all 4 AI modules and Flask routes pass:
+Instalasi bisa dilakukan otomatis lewat skrip di folder `/setup`:
+- `setup/setup.ps1` untuk Windows (PowerShell).
+- `setup/setup.sh` untuk Linux / macOS.
+
+Atau kalau mau instal manual dari folder utama proyek, cukup jalankan perintah ini di terminal:
 ```shell
-python test/automatic_test.py
+py -m pip install -r requirements.txt
 ```
 
-You should be all setup now.
+Untuk mengecek apakah semua modul AI dan file model di folder `/models` sudah terbaca dengan baik, jalankan tes otomatisnya:
+```shell
+py test/automatic_test.py
+```
 
-## Usage
+Kalau muncul tulisan `OK`, berarti aplikasinya sudah siap dipakai.
 
-Before executing any scripts, you should be familiar with the project directory layout:
-- `/python_backend` contains the Flask server (`server_utama.py`) and the 4 modular AI engines (`ai1` through `ai4`).
-- `/web_ui` and `/js_frontend` contain the Clean Wellness UI separated cleanly per page (*Login*, *Dashboard*, *Latihan AI*, *Riwayat*).
-- `/models` holds the exported PictoBlox Pose Classifier weights and the OpenCV + CNN Facial Expression weights.
+## Cara Menjalankan (Usage)
+
+Alur singkat cara data bergerak dari kamera sampai ke layar bisa dilihat pada blok diagram di bawah ini:
 
 ![block_diagram.png](assets/block_diagram.png)
 
 ___
-Running the main **Healthy Growth** server only requires executing `run_app.py` from the repository root as shown below:
+Untuk menjalankan aplikasi, cukup ketik perintah berikut di terminal dari folder utama proyek:
 ```shell
 py run_app.py
 ```
-*(On Windows, you can also double-click `Buka_Healthy_Growth_App.bat`, or pass `--no-browser` if you do not want the browser tab to open automatically.)*
+*(Kalau di Windows, kamu juga tinggal klik 2x file `Buka_Healthy_Growth_App.bat`.)*
 
-Once running, the terminal prints two ready-to-use links:
-- **Laptop:** `http://localhost:8080`
-- **Smartphone (Same Wi-Fi / Hotspot):** `https://<LAN-IP>:8443` *(accept the self-signed browser warning once to unlock mobile camera & microphone permissions)*
+Setelah terminal menyala, akan muncul 2 alamat link:
+- **Buka di Laptop:** `http://localhost:8080` *(otomatis terbuka di browser)*
+- **Buka di HP (Wi-Fi / Hotspot yang sama):** `https://<IP-WiFi-Laptop>:8443` *(di browser HP klik **Lanjutan / Advanced → Lanjutkan / Proceed** sekali agar kamera diizinkan aktif)*
 
 ![app_ui_doc.png](assets/app_ui_doc.png)
 
 ![flowchart.png](assets/flowchart.png)
 
 ___
-To verify all 4 AI modules, model weight loading, and Flask API endpoints automatically, run the bundled test runner:
+### Pengujian & Dokumentasi Model
+Kalau mau mengetes ulang masing-masing modul AI secara terpisah tanpa membuka browser, bisa langsung jalankan file tes di folder `/test`:
 ```shell
 py test/automatic_test.py
 ```
 
-Individual test files can also be executed directly during development:
-```shell
-py test/test_ai1_repetisi.py
-py test/test_ai2_postur_ml.py
-py test/test_ai3_suara.py
-py test/test_ai4_wajah.py
-py test/test_server_api.py
-```
-
-### Training Documentation & Evaluation Proof
+Berikut bukti dokumentasi dataset pelatihan PictoBlox (1.913 sampel) beserta hasil evaluasi akurasi modelnya (**93,83%**):
 
 ![pictoblox_ml_doc.png](assets/pictoblox_ml_doc.png)
 
