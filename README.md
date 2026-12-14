@@ -35,15 +35,15 @@ Biar olahraganya makin semangat kayak main *game*, setiap repetisi yang benar ba
 ## Cara Kerja & Alasan Pemilihan Teknologi
 Di bagian ini saya rangkum secara singkat teknologi AI & *Machine Learning* yang dipakai di proyek ini serta kenapa saya menyusun kodenya seperti sekarang.
 
-Secara keseluruhan, aplikasi ini menggabungkan **5 teknologi AI / Machine Learning**:
+Secara keseluruhan, aplikasi ini memakai **5 teknologi AI**:
 
-| Teknologi AI / ML | Model / Library yang Dipakai | Lokasi File | Fungsinya di Aplikasi |
-| --- | --- | --- | --- |
-| **1. Computer Vision (Body Pose Tracking)** | **MediaPipe Pose Landmarker** (*BlazePose*) + `math` Python | `js_frontend/page_latihan_ai.js` & `python_backend/ai1_hitung_repetisi.py` | Mendeteksi **33 titik sendi tubuh** dari kamera, menggambar kerangka (*skeleton*), lalu menghitung sudut lutut/siku/bahu untuk menghitung repetisi otomatis |
-| **2. Pose Classifier (Custom ML)** | **Neural Network** hasil training sendiri di **PictoBlox** (**1.913 sampel**, akurasi **93,83%**) via `NumPy` | `python_backend/ai2_klasifikasi_postur_ml.py` & `models/model.weights.bin` | Menjadi "wasit postur" (`Netral`, `SquatBenar`, `PushUpBenar`, `PosturSalah`) supaya gerakan yang posturnya salah tidak dihitung |
-| **3. Face Expression Recognition** | **OpenCV Haar Cascade** + **Deep CNN 7-Emosi** (*FER-2013*, adaptasi `wedexyz/face-expresion`) via `h5py` & `NumPy` | `python_backend/ai4_ekspresi_wajah.py` & `models/face_expression/` | Mendeteksi kotak wajah dan menebak 7 emosi (`senang`, `netral`, `kejutan`, `sedih`, `marah`, `takut`, `menjijikkan`) untuk melihat apakah pengguna masih segar (+10 bonus poin) atau lelah |
-| **4. Speech-to-Text (STT)** | **Web Speech API** (`SpeechRecognition`) + *Keyword Parser* Python | `js_frontend/page_latihan_ai.js` & `python_backend/ai3_perintah_suara.py` | Mengubah suara Bahasa Indonesia menjadi teks lalu menerjemahkannya ke perintah aplikasi (*"Squat"*, *"Jumping Jack"*, *"Push Up"*, *"Balik Kamera"*, *"Selesai"*) |
-| **5. Text-to-Speech (TTS)** | **Web Speech Synthesis** (`window.speechSynthesis`, `id-ID`) | `js_frontend/helper_api.js` | Membacakan suara pelatih AI secara langsung (angka repetisi, teguran *"Perbaiki postur tubuh"*, dan ringkasan poin akhir sesi) |
+| Jenis AI | Model / Library | Peran |
+| --- | --- | --- |
+| Computer Vision | MediaPipe Pose | Mendeteksi titik sendi tubuh secara *real-time* |
+| Pose Classification | PictoBlox Pose ML | Mengenali dan memvalidasi postur benar atau salah |
+| Face Expression Recognition | OpenCV & CNN FER-2013 | Mendeteksi wajah dan 7 emosi untuk cek stamina |
+| Speech-to-Text (STT) | Web Speech API | Menerima perintah suara secara *hands-free* |
+| Text-to-Speech (TTS) | Web Speech Synthesis | Memberikan umpan balik suara pelatih ke pengguna |
 
 **Kenapa model PictoBlox dan model Ekspresi Wajah dijalankan pakai NumPy?**
 Awalnya model pose dilatih di **PictoBlox** dengan 1.913 foto sampel (akurasi 93,83%), sedangkan model ekspresi wajah memakai file bobot `.h5` dari proyek [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion) yang aslinya memakai TensorFlow versi lama (1.15). Supaya aplikasinya ringan dan tetap jalan lancar di **Python versi terbaru (Python 3.14)** tanpa error instalasi TensorFlow, kedua bobot model tersebut (`models/model.weights.bin` dan `models/face_expression/facial_expression_model_weights.h5`) langsung dibaca dan dihitung menggunakan **NumPy** dan **h5py**. Hasilnya tetap sama akuratnya dan prosesnya cepat banget (kurang dari 15 milidetik per frame).
