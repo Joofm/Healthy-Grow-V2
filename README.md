@@ -33,16 +33,17 @@ Biar olahraganya makin semangat kayak main *game*, setiap repetisi yang benar ba
 - Punya target harian (5 repetisi per gerakan), riwayat latihan, dan 4 tingkat peringkat: **Beginner → Active → Fit → Athlete**.
 
 ## Cara Kerja & Alasan Pemilihan Teknologi
-Di bagian ini saya rangkum secara singkat bagaimana 4 AI di proyek ini saling terhubung dan kenapa saya menyusun kodenya seperti sekarang.
+Di bagian ini saya rangkum secara singkat teknologi AI & *Machine Learning* yang dipakai di proyek ini serta kenapa saya menyusun kodenya seperti sekarang.
 
-Aplikasi ini memakai **4 modul AI** yang dipisah per file di folder `/python_backend`:
+Secara keseluruhan, aplikasi ini menggabungkan **5 teknologi AI / Machine Learning**:
 
-| Modul AI | Cara Kerja / Library | Fungsinya di Aplikasi |
-| --- | --- | --- |
-| AI #1 — Penghitung Repetisi | MediaPipe Pose + `math` Python | Mengukur sudut tekukan lutut, bahu, dan siku lalu menghitung 1 gerakan penuh (turun lalu naik) |
-| AI #2 — Klasifikasi Postur ML | Model training **PictoBlox** + `NumPy` | Menjadi "wasit postur" (`Netral`, `SquatBenar`, `PushUpBenar`, `PosturSalah`) supaya gerakan yang salah tidak dihitung |
-| AI #3 — Perintah Suara | Web Speech API + pencocokan kata Python | Menerjemahkan ucapan Bahasa Indonesia menjadi perintah ganti mode latihan atau simpan sesi |
-| AI #4 — Ekspresi Wajah | OpenCV Haar Cascade + Model CNN (`h5py` & `NumPy`) | Mendeteksi kotak wajah dan menebak 7 emosi untuk melihat apakah pengguna masih segar atau mulai lelah |
+| Teknologi AI / ML | Model / Library yang Dipakai | Lokasi File | Fungsinya di Aplikasi |
+| --- | --- | --- | --- |
+| **1. Computer Vision (Body Pose Tracking)** | **MediaPipe Pose Landmarker** (*BlazePose*) + `math` Python | `js_frontend/page_latihan_ai.js` & `python_backend/ai1_hitung_repetisi.py` | Mendeteksi **33 titik sendi tubuh** dari kamera, menggambar kerangka (*skeleton*), lalu menghitung sudut lutut/siku/bahu untuk menghitung repetisi otomatis |
+| **2. Pose Classifier (Custom ML)** | **Neural Network** hasil training sendiri di **PictoBlox** (**1.913 sampel**, akurasi **93,83%**) via `NumPy` | `python_backend/ai2_klasifikasi_postur_ml.py` & `models/model.weights.bin` | Menjadi "wasit postur" (`Netral`, `SquatBenar`, `PushUpBenar`, `PosturSalah`) supaya gerakan yang posturnya salah tidak dihitung |
+| **3. Face Expression Recognition** | **OpenCV Haar Cascade** + **Deep CNN 7-Emosi** (*FER-2013*, adaptasi `wedexyz/face-expresion`) via `h5py` & `NumPy` | `python_backend/ai4_ekspresi_wajah.py` & `models/face_expression/` | Mendeteksi kotak wajah dan menebak 7 emosi (`senang`, `netral`, `kejutan`, `sedih`, `marah`, `takut`, `menjijikkan`) untuk melihat apakah pengguna masih segar (+10 bonus poin) atau lelah |
+| **4. Speech-to-Text (STT)** | **Web Speech API** (`SpeechRecognition`) + *Keyword Parser* Python | `js_frontend/page_latihan_ai.js` & `python_backend/ai3_perintah_suara.py` | Mengubah suara Bahasa Indonesia menjadi teks lalu menerjemahkannya ke perintah aplikasi (*"Squat"*, *"Jumping Jack"*, *"Push Up"*, *"Balik Kamera"*, *"Selesai"*) |
+| **5. Text-to-Speech (TTS)** | **Web Speech Synthesis** (`window.speechSynthesis`, `id-ID`) | `js_frontend/helper_api.js` | Membacakan suara pelatih AI secara langsung (angka repetisi, teguran *"Perbaiki postur tubuh"*, dan ringkasan poin akhir sesi) |
 
 **Kenapa model PictoBlox dan model Ekspresi Wajah dijalankan pakai NumPy?**
 Awalnya model pose dilatih di **PictoBlox** dengan 1.913 foto sampel (akurasi 93,83%), sedangkan model ekspresi wajah memakai file bobot `.h5` dari proyek [wedexyz/face-expresion](https://github.com/wedexyz/face-expresion) yang aslinya memakai TensorFlow versi lama (1.15). Supaya aplikasinya ringan dan tetap jalan lancar di **Python versi terbaru (Python 3.14)** tanpa error instalasi TensorFlow, kedua bobot model tersebut (`models/model.weights.bin` dan `models/face_expression/facial_expression_model_weights.h5`) langsung dibaca dan dihitung menggunakan **NumPy** dan **h5py**. Hasilnya tetap sama akuratnya dan prosesnya cepat banget (kurang dari 15 milidetik per frame).
